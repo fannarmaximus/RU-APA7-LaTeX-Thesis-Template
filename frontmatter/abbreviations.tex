@@ -1,0 +1,24 @@
+% =============================================================================
+% frontmatter/abbreviations.tex — List of Abbreviations
+% =============================================================================
+% The acronym environment both typesets this list AND defines every acronym used
+% via \ac{...} in the body. Write \ac{DT} in the text: the first use prints
+% "Digital Transformation (DT)", every later use prints "DT". main.tex calls
+% \acresetall right before Chapter 1, so first uses are counted from the body.
+%   \acp{KPI}   plural          \acf{KPI}   force the full form
+%   \acs{KPI}   short form only \acused{KPI} mark as used without printing
+% Avoid \ac inside \section{...} or \caption{...}: the Table of Contents and the
+% lists would consume the first (expanded) use. Give those a plain short form.
+\frontmattersection{\RUstrAbbreviations}
+
+\begin{acronym}[ANOVA] % Alignment width: the longest abbreviation in the list
+  \acro{ANOVA}{Analysis of Variance}
+  \acro{CEO}{Chief Executive Officer}
+  \acro{DT}{Digital Transformation}
+  \acro{HR}{Human Resources}
+  \acro{IT}{Information Technology}
+  \acro{KPI}{Key Performance Indicator}
+  \acro{ROI}{Return on Investment}
+  \acro{RQ}{Research Question}
+  \acro{SME}{Small and Medium-sized Enterprise}
+\end{acronym}

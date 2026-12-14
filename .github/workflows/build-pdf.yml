@@ -1,0 +1,134 @@
+name: Build and Release Thesis PDF
+
+# On every push to main: build the default PDF, build every test configuration,
+# and only if all of them pass, replace the single "latest-main" release with the
+# new PDF. Pushing a v* tag makes a versioned release.
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+
+# Read-only by default; only the release job can write (it replaces a release).
+permissions:
+  contents: read
+
+jobs:
+  # Lint and unit tests run once, before the builds that depend on them.
+  checks:
+    runs-on: ubuntu-latest
+    container:
+      image: texlive/texlive:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make (the TeX Live image may not include it)
+        run: command -v make >/dev/null || { apt-get update -qq && apt-get install -y -qq make; }
+      - name: Lint every LaTeX source (chktex)
+        run: make lint
+      - name: Unit tests for the build scripts and the source structure
+        run: make unit
+
+  build_latex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Git repository
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX document
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          compiler: latexmk
+          # -halt-on-error: a LaTeX error fails the build instead of producing a broken PDF.
+          args: -lualatex -interaction=nonstopmode -halt-on-error
+
+      - name: Quality gates (overfull boxes, missing glyphs, unresolved references)
+        run: make check
+
+      - name: Name the PDF
+        run: cp main.pdf RU_APA7_Thesis_Template.pdf
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: thesis-pdf
+          path: RU_APA7_Thesis_*.pdf
+
+  # The configurations are whatever tests/variants/ holds, read from the repository,
+  # so adding a variant needs no change here.
+  variants:
+    runs-on: ubuntu-latest
+    outputs:
+      names: ${{ steps.list.outputs.names }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: echo "names=$(python3 scripts/build_variant.py --list --json)" >> "$GITHUB_OUTPUT"
+
+  # Every configuration in tests/variants/ must build clean (invalid-value must fail
+  # with its message), so a change cannot break a configuration nobody tried.
+  test_variants:
+    needs: variants
+    runs-on: ubuntu-latest
+    container:
+      image: texlive/texlive:latest
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ${{ fromJSON(needs.variants.outputs.names) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make (the TeX Live image may not include it)
+        run: command -v make >/dev/null || { apt-get update -qq && apt-get install -y -qq make; }
+      - name: Build variant ${{ matrix.variant }}
+        run: make variant VARIANT=${{ matrix.variant }}
+      - name: Upload variant PDF
+        # A variant that must fail to build (invalid-value) leaves no PDF.
+        if: hashFiles(format('.build/variants/{0}.pdf', matrix.variant)) != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: variant-${{ matrix.variant }}
+          path: .build/variants/${{ matrix.variant }}.pdf
+
+  release:
+    needs: [checks, build_latex, test_variants]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    # Two quick pushes to one branch must not delete and recreate its release at once.
+    concurrency:
+      group: release-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: thesis-pdf
+
+      - name: Replace the branch's latest release
+        if: github.ref_type == 'branch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG="latest-${{ github.ref_name }}"
+          LATEST=$([ "${{ github.ref_name }}" = "main" ] && echo true || echo false)
+          gh release delete "$TAG" --cleanup-tag --yes || true
+          gh release create "$TAG" RU_APA7_Thesis_*.pdf \
+            --target "${{ github.sha }}" \
+            --title "Latest build: ${{ github.ref_name }}" \
+            --notes "Compiled PDF of branch \`${{ github.ref_name }}\` at ${{ github.sha }}, after the default build and every test configuration passed." \
+            --latest="$LATEST"
+
+      - name: Versioned release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "${{ github.ref_name }}" RU_APA7_Thesis_*.pdf \
+            --title "Release ${{ github.ref_name }}" \
+            --notes "Release ${{ github.ref_name }} of the RU APA7 Thesis Template." --latest

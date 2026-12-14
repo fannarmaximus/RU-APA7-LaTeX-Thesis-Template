@@ -1,0 +1,14 @@
+% tests/variants/minimal.tex — Every optional page off, no blank versos, the page number only in the header, no logo (PDF-only submission)
+% Overrides added to the end of preamble/config.tex by scripts/build_variant.py,
+% so the variant always runs on the current config.
+\RUsecondabstractfalse
+\RUsignaturepagesfalse
+\RUblankversofalse
+\RUdedicationfalse
+\RUprefacefalse
+\RUcoifalse
+\RUaidisclosurefalse
+\RUglossaryfalse
+\RUsymbolsfalse
+\renewcommand{\RUpageheader}{number}
+\renewcommand{\RUlogo}{none}

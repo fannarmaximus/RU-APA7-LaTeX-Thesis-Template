@@ -1,0 +1,77 @@
+% =============================================================================
+% chapters/04_results.tex — Results
+% =============================================================================
+
+\section{Results}
+
+This chapter presents the findings from your study. Present the quantitative and/or qualitative data analysis results objectively, using tables and figures to summarize the data where appropriate.
+
+\subsection{Quantitative Results}
+
+\subsubsection{Descriptive Statistics and Correlations}
+Begin with descriptive statistics and intercorrelations among the study variables. \Cref{tab:descriptives} presents the descriptive statistics and correlations.
+
+% --- Descriptive statistics and correlations table ---
+\begin{table}[htbp]
+    \centering
+    \caption{Means, Standard Deviations, and Correlations Among Study Variables}\label{tab:descriptives}
+    \small
+    % siunitx S columns align the numbers on the decimal point. Correlations
+    % cannot exceed 1, so APA prints them without a leading zero:
+    % print-zero-integer=false turns the 0.52 typed here into .52.
+    \begin{tabular}{l S[table-format=1.1] S[table-format=1.1]
+                    *{3}{S[table-format=1.2, print-zero-integer=false, table-space-text-post={**}]}}
+        \toprule
+        Variable & {$M$} & {$SD$} & {1} & {2} & {3} \\
+        \midrule
+        1. Variable A & 4.5 & 1.1 & {---} & & \\
+        2. Variable B & 4.8 & 0.9 & 0.52{**} & {---} & \\
+        3. Variable C & 5.1 & 1.2 & 0.38{**} & 0.44{**} & {---} \\
+        \bottomrule
+    \end{tabular}
+    \tablenote{$N = 100$. Mean ($M$) and standard deviation ($SD$) are reported.\par ** \pvalue{} $<$ \numnolead{0.01}.}
+\end{table}
+
+\subsubsection{Hypothesis Testing}
+Summarize the results of your hypothesis testing. \Cref{tab:hypothesis} summarizes the path coefficients and decisions.
+
+% --- Hypothesis testing results table ---
+\begin{table}[htbp]
+    \centering
+    \caption{Summary of Hypothesis Testing Results}\label{tab:hypothesis}
+    \small
+    % tabularx with a Y column: the Path column wraps instead of running off a
+    % narrow (B5) page; the other columns keep their natural width.
+    \begin{tabularx}{\linewidth}{l Y S[table-format=1.2, print-zero-integer=false]
+                                 S[table-format=<1.3, print-zero-integer=false] l}
+        \toprule
+        Hypothesis & Path & {Coefficient ($\beta$)} & {\pvalue{}} & Decision \\
+        \midrule
+        H1 & Variable A $\rightarrow$ Variable C & 0.34 & <0.001 & Supported \\
+        H2 & Variable A $\rightarrow$ Variable B & 0.52 & <0.001 & Supported \\
+        H3 & Variable B $\rightarrow$ Variable C & 0.28 & 0.015  & Supported \\
+        \bottomrule
+    \end{tabularx}
+    \tablenote{Standardized coefficients reported.}
+\end{table}
+
+\Cref{fig:structural_model} shows the path coefficients in a path diagram.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\parbox{0.8\textwidth}{\centering\vspace{3cm}
+        \textbf{Path Diagram / Model} \\
+        \textit{[Insert your structural model with standardized path coefficients here]}
+        \vspace{3cm}}}
+    \caption{Structural Model With Standardized Path Coefficients}\label{fig:structural_model}
+    \figurenote{Standardized coefficients. Solid paths are significant; explain any abbreviation or symbol here.}
+\end{figure}
+
+\subsection{Qualitative Results}
+If your study includes qualitative data, present the themes that emerged from the thematic analysis. Use direct quotes from participants to illustrate each theme.
+
+\subsubsection{Theme 1: Title of Theme 1}
+Explain the first theme and provide representative quotes:
+\begin{quote}
+    This is an example quote from a participant representing the first theme. It illustrates the specific point being made in this section.
+\end{quote}

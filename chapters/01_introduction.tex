@@ -1,0 +1,39 @@
+% =============================================================================
+% chapters/01_introduction.tex — Introduction
+% =============================================================================
+
+\section{Introduction}
+
+This is the first chapter of your thesis. The introduction should provide the necessary background context, state the research problem, outline the scope of the study, and explain the significance of the research topic. It should hook the reader and establish why this study is important.
+
+\subsection{Background}
+Describe the broad domain of your research. Provide context for the reader so they understand the setting and the general field of study.
+
+\subsection{Research Problem}
+Explain the specific gap in the literature or the practical problem that your research aims to address. Why does this study need to be conducted?
+
+\subsection{Research Objectives and Questions}
+State your primary research objectives and the specific research questions or hypotheses that guide this study. Write acronyms with \verb|\ac{...}| so the first use is expanded automatically, e.g., the first \ac{RQ} of this thesis, then every later \ac{RQ}.
+
+\begin{figure}[htbp]
+    \centering
+    % Example TikZ figure in the house style (ruthesis.cls), wrapped in
+    % altfigure so the PDF carries screen-reader alternative text. Replace with
+    % your own diagram, or \includegraphics{...} a file from figures/.
+    \begin{altfigure}{Three boxes in a row connected by arrows: research problem, then method, then contribution. A dashed arrow runs back from contribution to research problem.}
+    \fitwidth{% shrinks the diagram only if it is wider than the page (B5)
+    \begin{tikzpicture}[rufig, box/.style={figcard, minimum width=3.6cm, minimum height=1.3cm}]
+        \node[box] (p) at (0,0)   {\figstep{1}{Research problem}\\[1pt]\figsub{Introduction}};
+        \node[box] (m) at (4.6,0) {\figstep{2}{Method}\\[1pt]\figsub{Methods}};
+        \node[box] (c) at (9.2,0) {\figstep{3}{Contribution}\\[1pt]\figsub{Results to Conclusion}};
+        \draw[figflow] (p) -- (m);
+        \draw[figflow] (m) -- (c);
+        \draw[figback] (c.south) -- ++(0,-0.7) -| (p.south) node[figbacknote, pos=0.25, below] {iterate};
+    \end{tikzpicture}%
+    }
+    \end{altfigure}
+    \caption{Conceptual Framework of the Study}\label{fig:conceptual_framework}
+\end{figure}
+
+\subsection{Structure of the Thesis}
+Briefly outline the contents of the remaining chapters of the thesis: the Literature Review surveys the relevant research, the Methods chapter explains the methodology, the Results chapter presents the findings, the Discussion considers their implications and limitations, and the Conclusion closes the study and suggests directions for future research. Point to a chapter or section with \verb|\secref| rather than typing its number, so the reference follows a renumbering.

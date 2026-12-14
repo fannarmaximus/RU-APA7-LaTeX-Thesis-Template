@@ -1,0 +1,45 @@
+% =============================================================================
+% chapters/03_methods.tex — Methods
+% =============================================================================
+
+\section{Methods}
+
+This chapter describes the research design, participants, data collection procedures, measures, and analytical strategy employed in your study. Provide enough detail so that other researchers could replicate your study.
+
+\subsection{Research Design}
+Describe the overall research design (e.g., quantitative, qualitative, or mixed-methods). For example, mixed-methods studies frequently employ a sequential explanatory design \parencite{Creswell2018}.
+
+\subsection{Participants and Sampling}
+Describe the target population and your sampling strategy. Present the demographic characteristics of your sample in an APA-style table, such as \Cref{tab:demographics}.
+
+% --- Demographics table ---
+\begin{table}[htbp]
+    \centering
+    \caption{Demographic Characteristics of Study Participants}\label{tab:demographics}
+    \small
+    \begin{tabular}{lrr}
+        \toprule
+        Characteristic & Number ($N$) & Percentage (\%) \\
+        \midrule
+        \textbf{Gender} & & \\
+        \quad Male   & 45 & 45.0 \\
+        \quad Female & 55 & 55.0 \\
+        \textbf{Age Group} & & \\
+        \quad 18–34  & 30 & 30.0 \\
+        \quad 35–50  & 50 & 50.0 \\
+        \quad 51+    & 20 & 20.0 \\
+        \bottomrule
+    \end{tabular}
+    \tablenote{Total Sample Size $N = 100$. Percentages may not sum to 100 due to rounding.}
+\end{table}
+
+\subsection{Measures and Data Collection}
+Describe the instruments, scales, and data collection procedures used. Explain what variables were measured, what scales were used (e.g. 7-point Likert scales), and how reliability was established.
+
+\subsection{Data Analysis}
+Outline the statistical techniques or qualitative analysis methods used to analyze the collected data. Name the software and its version, for example R~4.3.1 \parencite{RCore2023}.
+
+Show analysis code from its own file, so that the listing is the code that ran. \Cref{lst:example} reads \texttt{code/example.R} with the \verb|\lstinputlisting| command. Longer scripts belong in an appendix or a public repository.
+
+% float: a short listing moves to where it fits whole instead of splitting across a page.
+\lstinputlisting[language=R, float=htbp, caption={Example analysis script}, label={lst:example}]{code/example.R}

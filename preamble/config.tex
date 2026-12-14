@@ -1,0 +1,98 @@
+% =============================================================================
+% preamble/config.tex — Template switches (read BEFORE \documentclass)
+% =============================================================================
+% Everything a student chooses about the SHAPE of the document is here; names,
+% titles and dates are in preamble/metadata.tex. The class (ruthesis.cls) checks
+% every value and stops the build with a clear message if one is mistyped. Every
+% switch is tested by `make test`: tests/variants/*.tex hold overrides of these
+% switches, added to the end of this file, so each one is built.
+% =============================================================================
+
+% --- Language of the document ---------------------------------------------
+% english   : American English main text (APA default); Icelandic abstract second.
+% icelandic : Icelandic main text, headings and lists; English abstract second.
+\newcommand{\RUlanguage}{english}
+
+% --- Document type ----------------------------------------------------------
+% thesis       : B.Sc./M.Sc. thesis         -> "Thesis of 30 ECTS credits ..."
+% dissertation : Ph.D. dissertation         -> "Dissertation submitted ...", a thesis
+%                committee instead of supervisors/examiner, ISBN/ISSN on the copyright page
+% report       : final project report       -> "Project Report of 12 ECTS credits ..."
+\newcommand{\RUdocumentType}{thesis}
+
+% --- Paper and apa7 mode ----------------------------------------------------
+% a4paper (RU default) or b5paper (printed dissertations).
+\newcommand{\RUpaper}{a4paper}
+% man : APA professional-manuscript mode, with the running head. Default. Its line
+%       spacing is set by \RUspacing below.
+% doc : APA "document" look (single-spaced, no running head), closer to a printed book.
+\newcommand{\RUapamode}{man}
+
+% --- Body text --------------------------------------------------------------
+% The defaults are the APA practice of RU's Department of Engineering: APA citations,
+% references and paragraphs inside the layout of RU's official LaTeX template.
+% Paragraphs are always indented 0.5 in, as APA 7 (2.24) and both RU templates have them.
+% single : single-spaced, as RU's official LaTeX thesis template (the department's). Default.
+% double : double-spaced, as APA's manuscript format and RU library's APA Word template.
+\newcommand{\RUspacing}{single}
+\newif\ifRUnumberedheadings \RUnumberedheadingstrue % headings 1, 1.1, 1.1.1 (the department's); false: unnumbered APA headings
+\newif\ifRUchapterbreaks    \RUchapterbreakstrue    % each chapter starts on a new page, a right-hand page in print (the department's); false: chapters run on (APA)
+\newif\ifRUfloatbarriers    \RUfloatbarrierstrue    % a figure or table stays in its chapter; false: floats move freely
+
+% --- Headings, page header and captions -------------------------------------
+% \RUheadings
+% department : a chapter opens with "Chapter 1" and its title, 24 pt bold, flush left;
+%              the contents, lists, references and appendices alike; levels two and
+%              three 17 and 14 pt bold, flush left (the department's). Default.
+% apa        : APA 7's heading levels: level 1 centred bold, levels 2 and 3 flush left.
+\newcommand{\RUheadings}{department}
+% \RUpageheader
+% chapter    : from Chapter 1 on, the chapter's number and title on the left and the
+%              page number on the right; a chapter's first page shows the number only
+%              (the department's). Default. The front matter shows the number only.
+% shorttitle : the short title in capitals and the page number on every page (APA's
+%              professional paper).
+% number     : the page number only (APA's student paper).
+\newcommand{\RUpageheader}{chapter}
+% \RUcaptions
+% department : "Figure 2.1: Title", numbered within the chapter: a figure's caption
+%              below the figure, a table's above the table, any note after the figure
+%              or table (the department's). Default.
+% apa        : the bold number and the italic title above the figure or table,
+%              numbered through the thesis (APA 7). Write \caption above the image or
+%              the tabular for apa; for department, below a figure's image and above a
+%              table's tabular.
+\newcommand{\RUcaptions}{department}
+
+% --- Optional parts (true = included) --------------------------------------
+% Every optional page is on, so you can see it in the PDF; each of your own pages
+% says so in a blue note. Switch off the ones you do not need (a PDF-only Skemman
+% copy usually leaves out the signature and library-permission pages).
+\newif\ifRUsecondabstract   \RUsecondabstracttrue   % abstract in the other language (RU rules ask for both)
+\newif\ifRUsignaturepages   \RUsignaturepagestrue   % signature + library-permission pages (print copies)
+\newif\ifRUblankverso       \RUblankversotrue       % double-sided print: each front-matter part and each abstract starts on a right-hand page, blank back between
+\newif\ifRUdedication       \RUdedicationtrue
+\newif\ifRUacknowledgments  \RUacknowledgmentstrue
+\newif\ifRUpreface          \RUprefacetrue
+\newif\ifRUcoi              \RUcoitrue              % Declaration of Competing Interests
+\newif\ifRUaidisclosure     \RUaidisclosuretrue     % Disclosure of AI Integration
+\newif\ifRUglossary         \RUglossarytrue
+\newif\ifRUsymbols          \RUsymbolstrue
+\newif\ifRUcclicense        \RUcclicensefalse       % CC BY-NC-ND statement on the copyright page (as in the official RU template)
+\newif\ifRUapatitlepage     \RUapatitlepagefalse    % plain APA manuscript title page INSTEAD of the RU title page
+\newif\ifRUtodolist         \RUtodolistfalse        % list of open \todo items after the front matter (drafts only)
+
+% --- RU logo on the title page ---------------------------------------------
+% tikz : the logo drawn by rulogo.sty (the same drawing the official RU
+%        template ships on GitHub and Overleaf). Default.
+% file : \includegraphics of figures/ru-logo.pdf, the cropped logo RU Help provides
+%        to students (https://uthelp.refined.site/space/UKB/312279050); use this
+%        if your department asks for the official artwork.
+% none : no logo (e.g. when RU's printed cover carries it).
+% The RU logo is a registered trademark of Reykjavik University in every case.
+\newcommand{\RUlogo}{tikz}
+
+% --- Cover PDF --------------------------------------------------------------
+% RU's library produces the printed cover; if you have it as a PDF and want it
+% as page 1 of the electronic copy, give its path here (e.g. figures/cover.pdf).
+\newcommand{\RUcoverPDF}{}

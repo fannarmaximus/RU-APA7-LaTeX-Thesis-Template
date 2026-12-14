@@ -1,0 +1,35 @@
+% =============================================================================
+% frontmatter/glossary.tex — Glossary Page
+% =============================================================================
+% Set as a longtable so a long glossary breaks across pages (a plain tabular
+% silently runs off the bottom of the page). An empty \LTcaptype keeps this
+% uncaptioned table from taking "Table 1"; a hook in ruthesis.cls then steps
+% the longtable counter so its column widths settle independently.
+\frontmattersection{\RUstrGlossary}
+
+\RUoptionalpage{glossary}
+
+\noindent Terms a reader from a neighboring field may not know. Acronyms are
+expanded in the List of Abbreviations.
+
+% Column widths: the term column is fixed; the definition column takes the rest of
+% the text width exactly (longtable sets every row to \textwidth, so a narrower
+% table would report an underfull box on each row).
+% Groups: when the terms fall into a few families, give each a heading row (the
+% \multicolumn lines); \\* keeps a heading on the page of its first term. A short
+% glossary needs none: delete the heading rows and keep one alphabetical list.
+% Sources: a definition taken from a source, a standard or a regulation is cited
+% like any other borrowed text, with its clause or page when quoted.
+% A last page with only a few rows: a slightly smaller size (\fontsize{10.5}{12.6}
+% \selectfont after \small) or less space between rows (\\[2pt]) pulls them back.
+{\small\renewcommand*{\LTcaptype}{}%
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{@{}>{\RaggedRight\hyphenpenalty=10000 \exhyphenpenalty=10000 \arraybackslash}p{3.6cm} >{\RaggedRight\arraybackslash}p{\dimexpr\textwidth-3.6cm-2\tabcolsep\relax}@{}}
+    \multicolumn{2}{@{}l}{\normalsize\textbf{Academic writing}}\\*[4pt]
+    \textbf{dissertation} & A formal discourse, written thesis, or treatise on a subject, usually submitted for an academic degree. \\[5pt]
+    \textbf{glossary}     & An alphabetical list of terms in a particular domain of knowledge with the definitions for those terms. \\[5pt]
+    \noalign{\vskip 6pt}\multicolumn{2}{@{}l}{\normalsize\textbf{Science and engineering}}\\*[4pt]
+    \textbf{ohm}          & The SI unit of electrical resistance, expressing the resistance between two points of a conductor. \\[5pt]
+    \textbf{resilience}   & In ecology, the ability of a system to absorb change and disturbance and still keep the same relationships between its variables \parencite{Holling1973}. \\
+\end{longtable}
+}

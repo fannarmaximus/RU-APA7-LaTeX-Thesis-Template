@@ -1,0 +1,41 @@
+RU APA7 LaTeX Thesis Template
+Copyright (c) 2026 Fannar Örn Maximus Hermannsson
+
+This template was created by Fannar Örn Maximus Hermannsson in 2026 while an
+MSc student in Project Management at Reykjavik University. It is an UNOFFICIAL
+template: not official Reykjavik University material and not endorsed by the
+university. It reworks RU's official LaTeX template to the APA 7 manuscript
+format. Always check your department's current rules before submitting.
+
+The template is released under the MIT License (LICENSE). It contains or draws
+on the following work by others.
+
+* The Reykjavik University Thesis and Project Report Template ("ru-thesis"),
+  MIT License, Copyright (c) 2020 Joseph Timothy Foley; original author
+  Björn Þór Jónsson; cover-page package by Marcel Kyas; maintained at
+  latex@ru.is and published on Overleaf as "Reykjavik University Project Report
+  and Thesis Template". This template takes from it the layout of the title,
+  copyright, signature and library-permission pages, and the file rulogo.sty.
+  Its copyright notice is the second one in LICENSE, under the same MIT terms.
+  Its memoir-based class and bundled IEEEtran files are not used or included.
+
+* rulogo.sty: a TikZ drawing of the Reykjavik University logo by Johannes
+  Berger Gunnarson (2022), after the logo designed by Alli Metal and Annetta
+  Scheving (2009), as published in ru-thesis. The Reykjavik University name and
+  logo belong to Reykjavik University and are not covered by the MIT License.
+
+* icelandic-apa.lbx: Icelandic strings for biblatex-apa, translated for this
+  template. Its date and locator formatting hooks are copied unchanged from
+  biblatex-apa's american-apa.lbx (Philip Kime), which is distributed under the
+  LaTeX Project Public License (LPPL); those parts remain under the LPPL. The
+  file carries its own name, as the LPPL asks of a derived file.
+
+* The apa7 document class (Daniel A. Weiss) and biblatex-apa (Philip Kime), both
+  LPPL, are used as installed with TeX Live and Overleaf and are not included
+  here, apart from the parts of american-apa.lbx named above.
+
+* The wording of the first two pages (degree line, supervisor and examiner
+  labels, submission sentence, copyright line) follows Reykjavik University
+  Library's official front pages for theses (2025), published at
+  https://bokasafn.ru.is/verkfraedi/lokaverkefni; the library's Overleaf
+  cover-page template is CC BY 4.0.
